@@ -50,20 +50,22 @@
         dest: '{{ redis_parent_src_dir }}'
         creates: '{{ redis_src_dir }}'
 
-    - name: Make in {{ redis_src_dir }}
+    # redis core only: as of 8.12 a top level make also builds the bundled
+    # modules, which need rust, cmake, python3...
+    - name: Make src in {{ redis_src_dir }}
       become: true
       become_user: root
       ansible.builtin.command: make
       args:
-        chdir: '{{ redis_src_dir }}'
+        chdir: '{{ redis_src_dir }}/src'
         creates: '{{ redis_src_dir }}/src/redis-server'
 
-    - name: Make install in {{ redis_src_dir }}
+    - name: Make install src in {{ redis_src_dir }}
       become: true
       become_user: root
       ansible.builtin.command: make install
       args:
-        chdir: '{{ redis_src_dir }}'
+        chdir: '{{ redis_src_dir }}/src'
         creates: '{{ redis_install_exe }}'
   always:
     - name: Cleanup
