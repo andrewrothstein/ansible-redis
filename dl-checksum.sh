@@ -27,6 +27,6 @@ dl_ver() {
     printf "  '%s': sha256:%s\n" "$ver" "$hash"
 }
 
-for v in "${@:-8.12.0}"; do
+for v in "${@:-8.12.1}"; do
     dl_ver "$v"
 done
